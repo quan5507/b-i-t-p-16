@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bộ đếm tương tác</title>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <style>
+        body{
+            font-family: Arial;
+            text-align: center;
+            margin-top: 100px;
+            background: #f0f0f0;
+        }
+
+        .box{
+            width: 350px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px gray;
+        }
+
+        h1{
+            color: blue;
+        }
+
+        #count{
+            font-size: 50px;
+            margin: 20px;
+            color: red;
+        }
+
+        button{
+            padding: 10px 20px;
+            margin: 5px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            color: white;
+            font-size: 16px;
+        }
+
+        .increase{
+            background: green;
+        }
+
+        .decrease{
+            background: orange;
+        }
+
+        .reset{
+            background: red;
+        }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <h1>BỘ ĐẾM</h1>
+
+    <div id="count">0</div>
+
+    <button class="increase">Tăng</button>
+    <button class="decrease">Giảm</button>
+    <button class="reset">Đặt lại</button>
+</div>
+
+<script>
+    let count = 0;
+
+    $(".increase").click(function(){
+        count++;
+        $("#count").text(count);
+    });
+
+    $(".decrease").click(function(){
+        if(count > 0){
+            count--;
+        }
+        $("#count").text(count);
+    });
+
+    $(".reset").click(function(){
+        count = 0;
+        $("#count").text(count);
+    });
+</script>
+
+</body>
+</html>
